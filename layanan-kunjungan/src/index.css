@@ -1,0 +1,163 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #a5c3f1, #1976d2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* CARD */
+.card {
+    position: relative;
+    width: 420px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    animation: fadeSlide 0.8s ease forwards;
+}
+
+/* WATERMARK - Mengarah ke folder public */
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("/Logo-kemen.png") no-repeat center;
+    background-size: 300px;
+    opacity: 0.25;
+    z-index: 0;
+}
+
+.no-watermark::after {
+    display: none;
+}
+
+.card > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* HEADER */
+.header {
+    background: linear-gradient(135deg, #0d47a1, #1565c0);
+    text-align: center;
+    padding: 30px 20px;
+    color: white;
+}
+
+.header img {
+    width: 70px;
+    margin-bottom: 8px;
+}
+
+.header h2 {
+    margin: 6px 0;
+    font-size: 21px;
+}
+
+/* FORM */
+form {
+    padding: 22px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+textarea {
+    resize: none;
+    height: 95px;
+}
+
+/* RATING ROW - Sesuai Struktur Native */
+.rating-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 12px 14px;
+    margin-top: 6px;
+    background: #f7f9fc;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.rating-row:hover {
+    transform: scale(1.02);
+    background: #eef3ff;
+}
+
+.rating-row input {
+    width: auto; /* Penting agar radio tidak melebar */
+}
+
+.rating-row input:checked {
+    accent-color: #1976d2;
+}
+
+/* BUTTON */
+button {
+    margin-top: 12px;
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #1976d2, #0d47a1);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(25,118,210,0.5);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+.thank-content {
+    padding: 30px 25px;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.6;
+    animation: fadeInText 0.9s ease;
+}
+
+@keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInText {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+    .card { width: 95%; }
+}
